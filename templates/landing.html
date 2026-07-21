@@ -21,7 +21,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="hero-btn-primary">Create free account</a>
-            <a href="#" class="hero-btn-secondary">See how it works</a>
+            <a href="#" class="hero-btn-secondary" id="how-it-works-link">See how it works</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -72,6 +72,21 @@
     </div>
 </section>
 
+<div class="modal-overlay" id="video-modal-overlay" hidden>
+    <div class="modal-box" id="video-modal-box">
+        <button type="button" class="modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
+        <div class="modal-video-wrap">
+            <iframe id="video-modal-iframe"
+                    src=""
+                    data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                    title="Product demo video"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
 <section class="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -100,4 +115,8 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
 {% endblock %}
