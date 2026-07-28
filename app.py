@@ -1,5 +1,6 @@
-from flask import Flask, render_template
-from database.db import get_db, init_db, seed_db
+from flask import Flask, render_template, request, redirect, url_for
+from werkzeug.security import generate_password_hash
+from database.db import get_db, init_db, seed_db, get_user_by_email, create_user
 
 app = Flask(__name__)
 
@@ -17,8 +18,31 @@ def landing():
     return render_template("landing.html")
 
 
-@app.route("/register")
+@app.route("/register", methods=["GET", "POST"])
 def register():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        error = None
+
+        if not name:
+            error = "Full name is required."
+        elif not email or "@" not in email:
+            error = "Enter a valid email address."
+        elif len(password) < 8:
+            error = "Password must be at least 8 characters."
+        elif get_user_by_email(email) is not None:
+            error = "An account with that email already exists."
+
+        if error:
+            return render_template("register.html", error=error), 400
+
+        password_hash = generate_password_hash(password)
+        create_user(name, email, password_hash)
+        return redirect(url_for("login"), code=302)
+
     return render_template("register.html")
 
 
